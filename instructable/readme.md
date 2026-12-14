@@ -6,7 +6,7 @@ Deze handleiding beschrijft stap voor stap hoe je de line follower bouwt: een ro
 
 ## Bestanden in de repo
 
-- Elektrisch schema (EPLAN): [../technische tekeningen/elektronisch/linefollower schema.pdf]
+- Elektrisch schema (EPLAN): (../technische tekeningen/elektronisch/linefollower schema.pdf)
 - Bill of Materials: [bestandsnaam]
 - Chassis / onderdelen voor 3D-print: [bestandsnaam .stl]
 - Programma: [map/bestandsnaam .ino]
