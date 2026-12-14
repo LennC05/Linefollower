@@ -15,7 +15,7 @@ Deze handleiding legt uit hoe je de line follower gebruikt: de batterij opladen 
 ### Opladen
 
 1. Zet de hoofdschakelaar uit.
-2. Koppel de batterij los van de robot (Tamiya-connector) en haal hem uit de klittenbandhouder.
+2. Koppel de batterij los van de robot en haal hem uit de klittenbandhouder.
 3. Sluit hem aan op een LiPo-balanslader. Gebruik de rode hoofdconnector (2 draden) voor de laadstroom en de balanceerconnector (3 draden) zodat de lader beide cellen apart bewaakt. Laad niet enkel via de hoofdconnector als de lader niet kan balanceren.
 4. Kies op de lader LiPo en 2S (7,4 V). Laad met maximaal 1C, dus ongeveer 0,8 A. Veiliger is 0,4 A.
 5. Laad op een brandveilige ondergrond (keramische tegel of LiPo-zak) en blijf in de buurt.
@@ -37,7 +37,7 @@ Via de balanceerconnector meet je elke cel apart. Bij een volle batterij is dat 
 ### Vervangen
 
 1. Zet de hoofdschakelaar uit.
-2. Koppel de Tamiya-connector los en haal de oude batterij uit de robot.
+2. Koppel de connector los en haal de oude batterij uit de robot.
 3. Plaats een batterij van hetzelfde type (2S LiPo, 7,4 V) en zet hem vast met het klittenband. Leg de kabels weg van de wielen.
 4. Controleer de polariteit, sluit de batterij aan en zet de hoofdschakelaar aan.
 
@@ -49,7 +49,7 @@ Bewaar de batterij voor langere tijd op ongeveer 3,8 V per cel (7,6 V), bij voor
 
 De HC-08 is een BLE-module (Bluetooth Low Energy). Hij verschijnt niet in de gewone Bluetooth-instellingen van je telefoon en je koppelt hem daar ook niet. Je verbindt via een BLE-app. De module praat met de Arduino aan 9600 baud. Elk commando moet eindigen met CR+LF (hex 0D 0A).
 
-### Smartphone (iPhone, getest met LightBlue)
+### Smartphone (iPhone, getest met LightBlue & BLESerial tiny)
 
 1. Zet de hoofdschakelaar aan. Het ledje van de HC-08 knippert: de module wacht op een verbinding.
 2. Open de gratis app LightBlue en scan naar apparaten. Kies de HC-08. Staat hij als unnamed in de lijst, houd de telefoon dan vlak bij de robot en kies het apparaat met het sterkste signaal, of kijk welk apparaat verdwijnt als je de robot uitzet.
@@ -60,7 +60,7 @@ De HC-08 is een BLE-module (Bluetooth Low Energy). Hij verschijnt niet in de gew
 
 Het nieuwste bericht staat bovenaan, dus lees de antwoorden van onder naar boven. Een antwoord kan in stukken van maximaal 20 tekens binnenkomen.
 
-Op Android kan een BLE-terminal-app zoals Serial Bluetooth Terminal gebruikt worden, waar je het regeleinde op CR+LF zet en gewone tekst typt (niet getest met deze robot).
+Gemakkelijker is echter BLESerial tiny te gebruiken, waar je het regeleinde op CR+LF zet en gewone tekst typt, hierdoor kun je rechtstreeks de commandos invoeren zonder eerst naar hex te vertalen, wat veel tijd bespaart.
 
 ### Laptop
 
@@ -125,23 +125,21 @@ De robot rijdt stabiel met de volgende parameters. Lees ze af met `debug`.
 
 | Parameter | Waarde |
 | --- | --- |
-| cycle | \[invullen\] µs |
-| power | \[invullen\] |
-| diff | \[invullen\] |
-| kp | \[invullen\] |
-| ki | \[invullen\] |
-| kd | \[invullen\] |
-| dfilter | \[invullen\] |
-| lost | \[invullen\] |
-| invl / invr | \[invullen\] |
-| flip | \[invullen\] |
+| cycle | \[8000] µs |
+| power | \[230] |
+| diff | \[1] |
+| kp | \[10] |
+| ki | \[0] |
+| kd | \[0.6] |
+| dfilter | \[1] |
+| lost | \[700] |
+| flip | \[0] |
 
-De sensor OUT1 zit aan de rechterkant van de robot en OUT8 aan de linkerkant, gezien vanaf de achterkant.
 
 ## 7. Start/stop-knop en hoofdschakelaar
 
-- **Hoofdschakelaar:** schakelt de voeding van de hele robot aan en uit. Locatie: \[beschrijf de positie op de robot\].
-- **Start/stop-knop:** locatie: \[beschrijf de positie op de robot\]. De knop zit tussen pin D2 van de Arduino en GND. Elke druk wisselt tussen start en stop. Als de robot draait, brandt het ledje op de Arduino. Dezelfde functie hebben de commando's `start` en `stop`.
+- **Hoofdschakelaar:** schakelt de voeding van de hele robot aan en uit. Locatie: mini toggle switch.
+- **Start/stop-knop:** locatie: knop op proto bordje. De knop zit tussen pin D2 van de Arduino en GND. Elke druk wisselt tussen start en stop. Als de robot draait, brandt het ledje op de Arduino. Dezelfde functie hebben de commando's `start` en `stop`.
 - De robot stopt ook vanzelf als hij de lijn kwijt is. Hij meldt dan `line lost`. Start hem opnieuw met de knop of met `start`.
 - Starten lukt enkel na het kalibreren.
 
