@@ -80,7 +80,7 @@ Schema per onderdeel: [h-bridge.pdf](../technische%20tekeningen/elektronisch/h-b
 | BIN2 | D12 |
 | PWMB | D6 |
 
-Motor A op A01 en A02, motor B op B01 en B02. Draait een motor de verkeerde kant op, wissel dan de draden om of keer de richting om in de code. [Vul aan hoe je het gedaan hebt, en wat `invl` en `invr` doen.]
+Motor A op A01 en A02, motor B op B01 en B02. Draait een motor de verkeerde kant op, wissel dan de draden om of keer de richting om in de code. Je kunt ook tijdens het testen de commandos gebruiken om de richting van de motor aan te passen kijk hier voor naar de gebruiksaanwijzigingen.
 
 ### Sensor (QTR-8A)
 
