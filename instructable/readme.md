@@ -1,78 +1,147 @@
 
-# Instructable – Line Follower
-
-Dit stappenplan beschrijft hoe je de line follower opbouwt aan de hand van de Bill of Materials (BOM) en de technische tekeningen.
-
-## Stap 1: Componenten bestellen
-Bestel alle componenten die vermeld staan in de Bill of Materials (BOM). Controleer na levering of alle onderdelen aanwezig zijn en overeenkomen met de bestelde specificaties.
-
-## Stap 2: Technische documenten verzamelen
-Verzamel de nodige technische tekeningen, elektrische schema's en andere documenten die gebruikt worden tijdens de montage.
-
-## Stap 3: Chassis voorbereiden
-1. Neem de gaatjesprint die als basis voor de robot dient.
-2. Markeer de posities van de motorbeugels volgens de technische tekening.
-3. Bevestig de motorbeugels op de gaatjesprint.
-4. Monteer de twee N20-motoren in de motorbeugels.
-5. Bevestig de wielen op de motorassen.
-6. Monteer het kogellager aan de voor- of achterkant van de robot, afhankelijk van het ontwerp.
-7. Controleer of de robot stabiel en vlak staat.
-
-## Stap 4: Elektronica monteren
-1. Bevestig de Arduino Nano Every op de gaatjesprint.
-2. Monteer de TB6612FNG-motordriver.
-3. Bevestig de QTR-8A-sensor aan de voorkant van de robot.
-4. Monteer de HC-08 Bluetooth-module.
-5. Plaats de start-/stopknop en de aan-/uitschakelaar.
-6. Voorzie een bevestiging voor de LiPo-batterij.
-
-## Stap 5: Elektrische verbindingen maken
-1. Verbind de QTR-8A-sensor met de Arduino volgens het elektrische schema.
-2. Verbind de TB6612FNG-motordriver met de Arduino.
-3. Sluit beide motoren aan op de motordriver.
-4. Verbind de HC-08 Bluetooth-module met de Arduino.
-5. Sluit de start-/stopknop aan op de voorziene ingang.
-6. Verbind de batterij met de voedingsschakeling.
-7. Zorg ervoor dat alle componenten een gemeenschappelijke GND hebben.
-8. Controleer alle verbindingen en polariteiten aan de hand van het elektrische schema.
-
-## Stap 6: Arduino IDE instellen
-1. Installeer de Arduino IDE.
-2. Installeer de nodige bibliotheken, waaronder de SerialCommands-bibliotheek.
-3. Sluit de Arduino Nano Every aan op de computer via USB.
-4. Selecteer in de Arduino IDE het juiste board: **Arduino Nano Every**.
-5. Selecteer de juiste COM-poort.
-
-## Stap 7: Programma compileren en uploaden
-1. Open het Arduino-programma van de line follower.
-2. Controleer of de pinconfiguratie overeenkomt met de elektrische aansluitingen.
-3. Compileer het programma via de Arduino IDE.
-4. Los eventuele compilatiefouten op.
-5. Upload het programma naar de Arduino Nano Every.
-6. Open de Serial Monitor om te controleren of de Arduino correct opstart.
-
-## Stap 8: Eerste functionele testen
-1. Test de QTR-8A-sensor en controleer of alle sensoren afzonderlijk waarden uitlezen.
-2. Controleer de communicatie via USB-serieel.
-3. Test de draadloze communicatie via de HC-08-module.
-4. Controleer of de instellingen correct in het EEPROM-geheugen worden opgeslagen.
-5. Test de externe start-/stopknop.
-6. Test de TB6612FNG-motordriver en controleer de draairichting van beide motoren.
-7. Controleer de werking van de aan-/uitschakelaar.
-
-## Stap 9: Line follower testen
-1. Plaats de robot op het voorziene parcours.
-2. Controleer of de batterij correct aangesloten en bevestigd is.
-3. Schakel de robot in.
-4. Start de line follower via de startknop of een seriële opdracht.
-5. Controleer of de robot de lijn correct volgt.
-6. Pas indien nodig de regelparameters aan.
-7. Test de robot op het parcours tot hij drie volledige rondes kan afleggen.
-
-## Stap 10: Eindcontrole
-1. Controleer alle soldeerverbindingen.
-2. Controleer of alle kabels stevig vastzitten en nergens tegen de wielen komen.
-3. Controleer of de batterij stevig bevestigd is.
-4. Controleer of alle componenten goed vastzitten.
-5. Controleer of de afmetingen van de robot binnen de opgelegde limieten vallen.
-6. Voer een laatste test uit op het parcours.
+Instructable – Line Follower
+Lennert Carron – HOGENT synthesisproject
+Deze handleiding beschrijft stap voor stap hoe je de line follower bouwt: een robot met Arduino Nano Every, TB6612FNG-motordriver, QTR-8A-sensor, HC-08 Bluetooth-module en twee N20-motoren. Op de testbaan (rondje van 4018 mm) rijdt hij 3 rondjes in 19,41 s, gemiddeld ongeveer 0,62 m/s.
+Plaatshouders tussen [haken] vul je in met de echte bestandsnamen uit je GitHub-repo (LennC05/Linefollower) voor je dit indient.
+Bestanden in de repo
+• Elektrisch schema (EPLAN): [bestandsnaam .pdf]
+• Bill of Materials: [bestandsnaam]
+• Chassis / onderdelen voor 3D-print: [bestandsnaam .stl]
+• Programma: [map/bestandsnaam .ino]
+• Datasheets: map [datasheets]
+Stap 1: Onderdelen bestellen
+Bestel alles uit de BOM ([bestandsnaam BOM]). Controleer na levering of de onderdelen overeenkomen met de BOM. Belangrijkste onderdelen:
+• Arduino Nano Every
+• TB6612FNG-motordriver
+• QTR-8A-reflectiesensor (8 sensoren, analoog)
+• HC-08 Bluetooth-module
+• 2 × N20-motor met wiel en motorbeugel, kogelwiel
+• LiPo-batterij 7,4 V (2S)
+• SPST-schakelaar (BOM nr. 18) als hoofdschakelaar
+• drukknop voor de start
+• condensator 100 µF / 16 V
+• 3 × weerstand 1 kΩ
+• gaatjesprint en draad
+Stap 2: Chassis maken
+1.  Print het chassis met [bestandsnaam .stl] of neem de gaatjesprint als basis.
+2.  Monteer de twee N20-motoren in de beugels en zet de beugels vast.
+3.  Zet de wielen op de motoras en monteer het kogelwiel.
+4.  Controleer of de robot vlak en stabiel staat.
+5.  Voorzie plaats voor de sensor vooraan en voor de batterij.
+Stap 3: Onderdelen monteren
+1.  Arduino Nano Every, TB6612FNG en HC-08 op de print.
+2.  QTR-8A vooraan, met de onderkant ongeveer 2 tot 3 mm boven de ondergrond. Gebruik afstandsstukjes zodat je de hoogte kan aanpassen.
+3.  Hoofdschakelaar en startknop op een bereikbare plaats.
+4.  Batterij stevig vastzetten.
+Stap 4: Elektrische verbindingen
+Volg het elektrisch schema ([bestandsnaam .pdf]). Houd de batterij tijdens het solderen losgekoppeld.
+Voeding en massa
+Van
+Naar
+Batterij +
+hoofdschakelaar, daarna Vin van de Arduino en VM van de TB6612FNG
+Batterij −
+gemeenschappelijk GND-punt
+GND-punt
+GND van Arduino, TB6612FNG, HC-08, QTR-8A, R3 en de startknop
+Condensator C1 (100 µF / 16 V)
++ naar VM, streep (−) naar GND, zo dicht mogelijk bij de TB6612FNG
+5V van de Arduino
+VCC van TB6612FNG en VCC van QTR-8A
+3V3 van de Arduino
+VCC van HC-08
+Motordriver (TB6612FNG)
+TB6612FNG
+Arduino-pin
+STBY
+D4
+AIN1
+D7
+AIN2
+D8
+PWMA
+D5
+BIN1
+D11
+BIN2
+D12
+PWMB
+D6
+Motor A op A01 en A02, motor B op B01 en B02. Draait een motor de verkeerde kant op, wissel dan de draden om of keer de richting om in de code. [Vul aan hoe je het gedaan hebt, en wat invl en invr doen.]
+Sensor (QTR-8A)
+QTR-8A
+Arduino-pin
+OUT1 tot OUT8
+A0 tot A7
+VCC
+5V
+GND
+GND
+LEDON
+niet aangesloten (leds staan altijd aan)
+Bluetooth (HC-08)
+HC-08
+Aansluiting
+VCC
+3V3
+GND
+GND
+TXD
+D0 (RX van Serial1), rechtstreeks
+RXD
+via R1 (1 kΩ) vanaf D1 (TX van Serial1)
+De Arduino werkt op 5 V en de HC-08 op 3,3 V. Daarom vormen R2 en R3 (elk 1 kΩ, in serie) een spanningsdeler: vanaf het punt na R1 naar GND. Sluit de HC-08 pas aan als de weerstanden goed zitten.
+Startknop
+Eén kant op D2, de andere kant op GND. Er is geen weerstand nodig, want de code gebruikt INPUT_PULLUP: indrukken geeft LOW.
+Controle zonder batterij
+1.  Doorgangstest: geen kortsluiting tussen VM en GND, en tussen 5V en GND.
+2.  Alle GND-punten piepen met elkaar.
+3.  Polariteit van C1 klopt (streep naar GND).
+4.  Batterijconnector: + naar de schakelaar, − naar GND.
+Stap 5: Software
+1.  Installeer de Arduino IDE en de bibliotheek SerialCommands.
+2.  Kies als board Arduino Nano Every en de juiste COM-poort.
+3.  Open [map/bestandsnaam .ino]. De HC-08 gebruikt Serial1 (D0 en D1), Serial is de USB-verbinding.
+4.  Controleer dat de pinnen in de code overeenkomen met de tabellen hierboven.
+5.  Compileer en upload.
+Stap 6: Onderdelen afzonderlijk testen
+Voeg onderdelen één voor één toe: eerst de Arduino alleen, dan de sensor, dan de H-brug en pas daarna de motoren.
+1.  Sensor: lees A0 tot A7 uit en controleer dat elke sensor verandert tussen wit en zwart.
+2.  Bluetooth: verbind met de HC-08 en stuur debug.
+3.  Instellingen: controleer dat ze na een herstart bewaard blijven (EEPROM).
+4.  Startknop: indrukken start of stopt de robot.
+5.  Motoren: controleer de draairichting van beide motoren en pas die aan indien nodig.
+6.  Hoofdschakelaar: schakelt de hele robot uit.
+Stap 7: Kalibreren
+1.  Zet de robot op de witte ondergrond en stuur calibrate white.
+2.  Zet de sensor op de zwarte lijn en stuur calibrate black.
+3.  Controleer met debug of de waarden logisch zijn.
+Stap 8: Instellen en rijden
+Stuur de parameters via Bluetooth met set. Wijzig telkens één parameter, laat de robot stilstaan tijdens het aanpassen en rijd dezelfde baan opnieuw.
+Waarden waarmee de robot stabiel rijdt:
+Parameter
+Waarde
+kp
+10
+ki
+0
+kd
+0,6
+power
+230
+diff
+1
+dfilter
+1
+lost
+700
+cycle, incl, flip, invl, invr
+[lees af met debug]
+Start de robot met de startknop of met start, stop met stop.
+Stap 9: Eindcontrole
+1.  Alle soldeerverbindingen en kabels stevig, niets raakt de wielen.
+2.  Batterij en onderdelen goed vast.
+3.  Afmetingen binnen de opgelegde limieten.
+4.  Drie rondjes op het parcours zonder fouten.
+Resultaat
+3 rondjes van 4018 mm in 19,41 s, ongeveer 0,62 m/s gemiddeld.
